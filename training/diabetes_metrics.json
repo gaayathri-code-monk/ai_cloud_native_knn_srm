@@ -1,0 +1,12 @@
+{
+  "task": "regression",
+  "dataset": "diabetes",
+  "best_params": {
+    "knn__n_neighbors": 11,
+    "knn__p": 2,
+    "knn__weights": "distance"
+  },
+  "mse": 2989.0639101836964,
+  "mae": 43.436973376299505,
+  "r2": 0.4594517921573833
+}

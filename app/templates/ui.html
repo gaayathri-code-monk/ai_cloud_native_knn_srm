@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloud-Native KNN – Demo UI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Cloud-Native KNN – Demo</h1>
+    <nav>
+      <a href="/docs" target="_blank">OpenAPI Docs</a>
+      <a href="/metrics" target="_blank">Metrics JSON</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Iris Classification</h2>
+      <form action="/ui/iris" method="post" class="grid">
+        <label>Sepal length<input type="number" step="any" name="sepal_length" required></label>
+        <label>Sepal width<input type="number" step="any" name="sepal_width" required></label>
+        <label>Petal length<input type="number" step="any" name="petal_length" required></label>
+        <label>Petal width<input type="number" step="any" name="petal_width" required></label>
+        <button type="submit">Predict Iris</button>
+      </form>
+      {% if iris_result %}
+      <div class="result">
+        <h3>Prediction: {{ iris_result.class_name }} (class {{ iris_result.predicted_class }})</h3>
+        <pre>{{ iris_result | tojson(indent=2) }}</pre>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>Diabetes Regression</h2>
+      <p>Enter the 10 standardized features from <code>sklearn.datasets.load_diabetes()</code>.</p>
+      <form action="/ui/diabetes" method="post" class="grid grid-10">
+        {% for i in range(10) %}
+          <label>f{{ i }}<input type="number" step="any" name="f{{ i }}" required></label>
+        {% endfor %}
+        <button type="submit">Predict Diabetes</button>
+      </form>
+      {% if diabetes_result is not none %}
+      <div class="result">
+        <h3>Prediction: {{ diabetes_result }}</h3>
+      </div>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer>
+    <small>v1.1.0 • FastAPI • KNN</small>
+  </footer>
+</body>
+</html>
